@@ -6,6 +6,7 @@ import ChatBot from './components/ChatBot';
 import { Maximize, Play, Pause, MapPin, Info, Home, Smartphone, ChevronUp, ChevronDown, BookOpen, Clock, Mail, X } from 'lucide-react';
 import './styles/App.css';
 
+// 🔴 INTERRUPTOR CHATBOT: Cambia a true cuando termines los ajustes en n8n
 const MOSTRAR_CHATBOT = false;
 
 // 🔴 ENLACES DE GOOGLE MAPS ACTUALIZADOS
@@ -205,10 +206,10 @@ function App() {
               </div>
             </header>
 
-           <section className="columna-principal">
-  <Viewer360 foto={escenaActual} setEscenaActual={setEscenaActual} />
-  {MOSTRAR_CHATBOT && <ChatBot setEscenaActual={setEscenaActual} />}
-</section>
+            <section className="columna-principal">
+              <Viewer360 foto={escenaActual} setEscenaActual={setEscenaActual} />
+              {MOSTRAR_CHATBOT && <ChatBot setEscenaActual={setEscenaActual} />}
+            </section>
 
             <div className={`bottom-panel-wrapper ${mostrarPanelInferior ? 'open' : ''}`}>
               <button className="toggle-bottom-btn" onClick={() => setMostrarPanelInferior(!mostrarPanelInferior)}>
