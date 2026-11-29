@@ -6,6 +6,8 @@ import ChatBot from './components/ChatBot';
 import { Maximize, Play, Pause, MapPin, Info, Home, Smartphone, ChevronUp, ChevronDown, BookOpen, Clock, Mail, X } from 'lucide-react';
 import './styles/App.css';
 
+const MOSTRAR_CHATBOT = false;
+
 // 🔴 ENLACES DE GOOGLE MAPS ACTUALIZADOS
 const enlaceSanFernando = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3979.367339612912!2d-73.63896692552844!3d4.147958846202362!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3e2de42f7bd1cd%3A0x52170e5bb949f588!2sCorporaci%C3%B3n%20Universitaria%20del%20Meta%20-%20UNIMETA!5e0!3m2!1ses!2sco!4v1781974017322!5m2!1ses!2sco";
 const enlaceUnimetaTech = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3979.3461124519717!2d-73.64079222552834!3d4.152171046169625!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3e2def726e32d3%3A0x7a45b029dac597ae!2sUnimeta%20Tech!5e0!3m2!1ses!2sco!4v1781974073904!5m2!1ses!2sco"; 
@@ -203,10 +205,10 @@ function App() {
               </div>
             </header>
 
-            <section className="columna-principal">
-              <Viewer360 foto={escenaActual} setEscenaActual={setEscenaActual} />
-              <ChatBot setEscenaActual={setEscenaActual} />
-            </section>
+           <section className="columna-principal">
+  <Viewer360 foto={escenaActual} setEscenaActual={setEscenaActual} />
+  {MOSTRAR_CHATBOT && <ChatBot setEscenaActual={setEscenaActual} />}
+</section>
 
             <div className={`bottom-panel-wrapper ${mostrarPanelInferior ? 'open' : ''}`}>
               <button className="toggle-bottom-btn" onClick={() => setMostrarPanelInferior(!mostrarPanelInferior)}>
